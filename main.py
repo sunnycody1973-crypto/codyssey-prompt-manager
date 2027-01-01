@@ -71,6 +71,26 @@ def show_menu():
     print("0. 종료")
 
 
+def print_prompt_line(number, prompt):
+    """프롬프트 한 개를 한 줄로 출력한다."""
+    star = " ⭐" if prompt["favorite"] else ""
+    print(f"{number}. [{prompt['category']}] {prompt['title']}{star}")
+
+
+def show_list():
+    """저장된 모든 프롬프트를 번호와 함께 출력한다."""
+    print()
+    print("=== 프롬프트 목록 ===")
+    if not prompts:
+        print("저장된 프롬프트가 없습니다.")
+        return
+
+    for number, prompt in enumerate(prompts, start=1):
+        print_prompt_line(number, prompt)
+    print()
+    print(f"총 {len(prompts)}개의 프롬프트")
+
+
 def main():
     """메뉴를 반복해서 보여 주고, 고른 기능을 실행한다."""
     while True:
@@ -80,7 +100,9 @@ def main():
         if choice == "0":
             print("프로그램을 종료합니다.")
             break
-        elif choice in ["1", "2", "3", "4", "5", "6", "7"]:
+        elif choice == "2":
+            show_list()
+        elif choice in ["1", "3", "4", "5", "6", "7"]:
             print("아직 준비 중인 기능입니다.")
         else:
             print("잘못된 번호입니다. 메뉴에 있는 번호를 입력해 주세요.")
