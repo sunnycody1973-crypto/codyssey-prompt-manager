@@ -144,6 +144,44 @@ def add_prompt():
     print("프롬프트가 추가되었습니다!")
 
 
+def get_all_categories():
+    """기본 카테고리에 직접 입력한 카테고리를 더해 돌려준다."""
+    categories = CATEGORIES.copy()
+    for prompt in prompts:
+        if prompt["category"] not in categories:
+            categories.append(prompt["category"])
+    return categories
+
+
+def show_by_category():
+    """고른 카테고리의 프롬프트만 출력한다."""
+    print()
+    print("=== 카테고리별 조회 ===")
+    categories = get_all_categories()
+    for number, category in enumerate(categories, start=1):
+        print(f"{number}) {category}")
+
+    selected = to_number(input("선택: ").strip(), len(categories))
+    if selected is None:
+        print("잘못된 번호입니다.")
+        return
+
+    category = categories[selected - 1]
+    print()
+    print(f"[{category}] 카테고리 프롬프트:")
+    count = 0
+    for number, prompt in enumerate(prompts, start=1):
+        if prompt["category"] == category:
+            print_prompt_line(number, prompt)
+            count += 1
+
+    if count == 0:
+        print("이 카테고리에는 프롬프트가 없습니다.")
+    else:
+        print()
+        print(f"총 {count}개의 프롬프트")
+
+
 def main():
     """메뉴를 반복해서 보여 주고, 고른 기능을 실행한다."""
     while True:
@@ -157,7 +195,9 @@ def main():
             add_prompt()
         elif choice == "2":
             show_list()
-        elif choice in ["3", "4", "5", "6", "7"]:
+        elif choice == "3":
+            show_by_category()
+        elif choice in ["4", "5", "6", "7"]:
             print("아직 준비 중인 기능입니다.")
         else:
             print("잘못된 번호입니다. 메뉴에 있는 번호를 입력해 주세요.")
