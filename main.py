@@ -232,6 +232,21 @@ def show_detail():
     print(line)
 
 
+def toggle_favorite():
+    """고른 프롬프트의 즐겨찾기를 추가하거나 해제한다."""
+    print()
+    print("=== 즐겨찾기 관리 ===")
+    prompt = select_prompt()
+    if prompt is None:
+        return
+
+    prompt["favorite"] = not prompt["favorite"]
+    if prompt["favorite"]:
+        print(f"'{prompt['title']}' 프롬프트를 즐겨찾기에 추가했습니다!")
+    else:
+        print(f"'{prompt['title']}' 프롬프트를 즐겨찾기에서 해제했습니다.")
+
+
 def main():
     """메뉴를 반복해서 보여 주고, 고른 기능을 실행한다."""
     while True:
@@ -251,7 +266,9 @@ def main():
             search_prompt()
         elif choice == "5":
             show_detail()
-        elif choice in ["6", "7"]:
+        elif choice == "6":
+            toggle_favorite()
+        elif choice in ["7"]:
             print("아직 준비 중인 기능입니다.")
         else:
             print("잘못된 번호입니다. 메뉴에 있는 번호를 입력해 주세요.")
