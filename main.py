@@ -203,6 +203,35 @@ def search_prompt():
         print(f"{count}개의 프롬프트를 찾았습니다.")
 
 
+def select_prompt():
+    """번호를 입력받아 프롬프트를 돌려준다. 잘못된 번호면 None을 돌려준다."""
+    number = to_number(input("프롬프트 번호 입력: ").strip(), len(prompts))
+    if number is None:
+        print("잘못된 번호입니다. 프롬프트 목록에서 번호를 확인해 주세요.")
+        return None
+    return prompts[number - 1]
+
+
+def show_detail():
+    """프롬프트 한 개의 전체 내용을 출력한다."""
+    print()
+    print("=== 프롬프트 상세 보기 ===")
+    prompt = select_prompt()
+    if prompt is None:
+        return
+
+    line = "─" * 28
+    print()
+    print(line)
+    print(f"제목: {prompt['title']}")
+    print(f"카테고리: {prompt['category']}")
+    print(f"즐겨찾기: {'⭐' if prompt['favorite'] else '없음'}")
+    print(line)
+    print("내용:")
+    print(prompt["content"])
+    print(line)
+
+
 def main():
     """메뉴를 반복해서 보여 주고, 고른 기능을 실행한다."""
     while True:
@@ -220,7 +249,9 @@ def main():
             show_by_category()
         elif choice == "4":
             search_prompt()
-        elif choice in ["5", "6", "7"]:
+        elif choice == "5":
+            show_detail()
+        elif choice in ["6", "7"]:
             print("아직 준비 중인 기능입니다.")
         else:
             print("잘못된 번호입니다. 메뉴에 있는 번호를 입력해 주세요.")
