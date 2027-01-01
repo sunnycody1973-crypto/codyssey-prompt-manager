@@ -182,6 +182,27 @@ def show_by_category():
         print(f"총 {count}개의 프롬프트")
 
 
+def search_prompt():
+    """제목 또는 내용에 검색어가 들어 있는 프롬프트를 찾는다."""
+    print()
+    print("=== 프롬프트 검색 ===")
+    keyword = input_required("검색어: ").lower()
+
+    print()
+    print("검색 결과:")
+    count = 0
+    for number, prompt in enumerate(prompts, start=1):
+        if keyword in prompt["title"].lower() or keyword in prompt["content"].lower():
+            print_prompt_line(number, prompt)
+            count += 1
+
+    if count == 0:
+        print("검색 결과가 없습니다.")
+    else:
+        print()
+        print(f"{count}개의 프롬프트를 찾았습니다.")
+
+
 def main():
     """메뉴를 반복해서 보여 주고, 고른 기능을 실행한다."""
     while True:
@@ -197,7 +218,9 @@ def main():
             show_list()
         elif choice == "3":
             show_by_category()
-        elif choice in ["4", "5", "6", "7"]:
+        elif choice == "4":
+            search_prompt()
+        elif choice in ["5", "6", "7"]:
             print("아직 준비 중인 기능입니다.")
         else:
             print("잘못된 번호입니다. 메뉴에 있는 번호를 입력해 주세요.")
