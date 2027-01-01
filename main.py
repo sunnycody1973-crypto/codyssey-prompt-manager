@@ -247,6 +247,23 @@ def toggle_favorite():
         print(f"'{prompt['title']}' 프롬프트를 즐겨찾기에서 해제했습니다.")
 
 
+def show_favorites():
+    """즐겨찾기한 프롬프트만 모아서 출력한다."""
+    print()
+    print("=== 즐겨찾기 목록 ===")
+    count = 0
+    for number, prompt in enumerate(prompts, start=1):
+        if prompt["favorite"]:
+            print_prompt_line(number, prompt)
+            count += 1
+
+    if count == 0:
+        print("즐겨찾기한 프롬프트가 없습니다.")
+    else:
+        print()
+        print(f"총 {count}개의 즐겨찾기")
+
+
 def main():
     """메뉴를 반복해서 보여 주고, 고른 기능을 실행한다."""
     while True:
@@ -268,8 +285,8 @@ def main():
             show_detail()
         elif choice == "6":
             toggle_favorite()
-        elif choice in ["7"]:
-            print("아직 준비 중인 기능입니다.")
+        elif choice == "7":
+            show_favorites()
         else:
             print("잘못된 번호입니다. 메뉴에 있는 번호를 입력해 주세요.")
 
